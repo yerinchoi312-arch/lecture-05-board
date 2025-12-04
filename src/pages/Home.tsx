@@ -11,7 +11,7 @@ export type Post = {
 
 type ApiResponse = Post[];
 
-const Container = styled.div`
+export const Container = styled.div`
     padding:24px;
     box-sizing: border-box;
 `;

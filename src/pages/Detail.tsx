@@ -1,6 +1,30 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
-import type { Post } from "./Home.tsx";
+import { Link, useParams } from "react-router";
+import { Container, type Post } from "./Home.tsx";
+import styled from "styled-components";
+
+const BackButton = styled(Link)`
+    text-decoration: none;
+    color: #333;
+    margin-bottom: 20px;
+    display: inline-block;
+    border: 1px solid;
+    padding: 2px 10px;
+    border-radius: 5px;
+    
+    &:hover {
+        color: #0077ff;
+    }
+`;
+
+const Title = styled.h2`
+    margin-bottom: 16px;
+`;
+
+const Body = styled.p`
+    line-height: 1.5;
+    color: #555
+`;
 
 function Detail() {
     //1.state, 2.fetch, 3 typescript 데이터 확인해서 타입작성, 4 화면출력
@@ -30,9 +54,20 @@ function Detail() {
             });
     },[]);
 
+    if (loading) {
+        return <Container>Loading...</Container>;
+    }
+    if (!post) {
+        return <Container>Not Found</Container>;
+    }
+
     return (
         <>
-            <div></div>
+            <Container>
+                <BackButton to={'/'}>&larr; 목록으로</BackButton>
+                <Title>{post.title}</Title>
+                <Body>{post.body}</Body>
+            </Container>
         </>
     )
 }
