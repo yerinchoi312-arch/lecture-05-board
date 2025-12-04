@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 type Post = {
     userId: number;
@@ -32,7 +33,7 @@ function Home() {
 
             // 화살표 함수( 매개변수: 타입): 반환타입 => {]
             // data => {}
-            // data: Apiresponse => {}
+            // data: ApiResponse => {}
             .then((data: ApiResponse) => {
                 setList(data);
                 setLoading(false);
@@ -42,7 +43,34 @@ function Home() {
     // 3. typescript 이기 때문에 받아오는 데이터에 대해 확인하여 타입을 작성 해서 입혀줌
     // 4. 화면을 출력해줘야함
 
-    return <>Home</>;
+    //loading이 true라면, if 안에있는 return이 실행되며 컴포넌트가 종료
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    // loading이 false라면 if를 지나쳐서 아래에 있는 return이 실행되며 컴포넌트가 종료
+
+    return (
+        <>
+            <div>
+                <h1>게시판</h1>
+                <ul>
+                    {list.map((item,index) => {
+                        return (
+                            <li key={index}>
+                                {/*
+                                우리가 원하는 주소 : /detail/ㅁㅁㅁ
+                                연결 연산자로 표현 : "/detail/" + item.id
+                                                                string + number = string
+                                백틱을 이용한 템플릿 리터럴 : `/detail/${item.id}`
+                                */}
+                                <Link to={"/detail/"+item.id}>{item.title}</Link>
+                            </li>
+                        )
+                    })}
+                </ul>
+            </div>
+        </>
+    );
 }
 
 export default Home;
