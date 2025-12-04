@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import styled from "styled-components";
 
-type Post = {
+export type Post = {
     userId: number;
     id: number;
     title: string;
@@ -17,6 +17,9 @@ const Container = styled.div`
 `;
 const Title = styled.h1`
     margin-bottom: 20px;
+    text-align: center;
+    font-size: 32px;
+    text-shadow: #ddd 2px 2px 10px;
 `;
 const List = styled.ul`
     list-style: none;
@@ -29,7 +32,7 @@ const ListItem = styled.li`
     a{
         text-decoration: none;
         color: #333;
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 700;
     }
 `;
