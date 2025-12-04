@@ -1,5 +1,5 @@
 function Detail() {
-    return (<></>
+    return (<>detail</>
     )
 }
 

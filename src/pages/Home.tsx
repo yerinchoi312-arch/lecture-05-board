@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import styled from "styled-components";
 
 type Post = {
     userId: number;
@@ -9,6 +10,29 @@ type Post = {
 };
 
 type ApiResponse = Post[];
+
+const Container = styled.div`
+    padding:24px;
+    box-sizing: border-box;
+`;
+const Title = styled.h1`
+    margin-bottom: 20px;
+`;
+const List = styled.ul`
+    list-style: none;
+    padding: 0;
+`;
+const ListItem = styled.li`
+    padding: 16px;
+    border-bottom: 1px solid #ddd;
+    
+    a{
+        text-decoration: none;
+        color: #333;
+        font-size: 18px;
+        font-weight: 700;
+    }
+`;
 
 function Home() {
     // 1. state 를 무엇을 잡아서 해야하는가?
@@ -45,18 +69,18 @@ function Home() {
 
     //loading이 true라면, if 안에있는 return이 실행되며 컴포넌트가 종료
     if (loading) {
-        return <div>Loading...</div>;
+        return <Container>Loading...</Container>;
     }
     // loading이 false라면 if를 지나쳐서 아래에 있는 return이 실행되며 컴포넌트가 종료
 
     return (
         <>
-            <div>
-                <h1>게시판</h1>
-                <ul>
+            <Container>
+                <Title>게시판</Title>
+                <List>
                     {list.map((item,index) => {
                         return (
-                            <li key={index}>
+                            <ListItem key={index}>
                                 {/*
                                 우리가 원하는 주소 : /detail/ㅁㅁㅁ
                                 연결 연산자로 표현 : "/detail/" + item.id
@@ -64,11 +88,11 @@ function Home() {
                                 백틱을 이용한 템플릿 리터럴 : `/detail/${item.id}`
                                 */}
                                 <Link to={"/detail/"+item.id}>{item.title}</Link>
-                            </li>
+                            </ListItem>
                         )
                     })}
-                </ul>
-            </div>
+                </List>
+            </Container>
         </>
     );
 }
